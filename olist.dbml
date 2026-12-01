@@ -1,0 +1,103 @@
+Table orders {
+  order_id varchar [pk]
+  customer_id varchar
+  order_status varchar
+  order_purchase_timestamp timestamp
+  order_approved_at timestamp
+  order_delivered_carrier_date timestamp
+  order_delivered_customer_date timestamp
+  order_estimated_delivery_date timestamp
+}
+
+Table customers {
+  customer_id varchar [pk]
+  customer_unique_id varchar
+  customer_zip_code_prefix varchar
+  customer_city varchar
+  customer_state varchar
+}
+
+Table order_items {
+  order_id varchar
+  order_item_id int
+  product_id varchar
+  seller_id varchar
+  shipping_limit_date timestamp
+  price numeric
+  freight_value numeric
+
+  indexes {
+    (order_id, order_item_id) [pk]
+  }
+}
+
+Table order_payments {
+  order_id varchar
+  payment_sequential int
+  payment_type varchar
+  payment_installments int
+  payment_value numeric
+
+  indexes {
+    (order_id, payment_sequential) [pk]
+  }
+}
+
+Table order_reviews {
+  review_id varchar
+  order_id varchar
+  review_score int
+  review_comment_title varchar
+  review_comment_message text
+  review_creation_date timestamp
+  review_answer_timestamp timestamp
+
+  indexes {
+    (review_id, order_id) [pk]
+  }
+}
+
+Table products {
+  product_id varchar [pk]
+  product_category_name varchar
+  product_name_lenght int
+  product_description_lenght int
+  product_photos_qty int
+  product_weight_g numeric
+  product_length_cm numeric
+  product_height_cm numeric
+  product_width_cm numeric
+}
+
+Table product_category_name_translation {
+  product_category_name varchar [pk]
+  product_category_name_english varchar
+}
+
+Table sellers {
+  seller_id varchar [pk]
+  seller_zip_code_prefix varchar
+  seller_city varchar
+  seller_state varchar
+}
+
+Table geolocation {
+  geolocation_zip_code_prefix varchar
+  geolocation_lat numeric
+  geolocation_lng numeric
+  geolocation_city varchar
+  geolocation_state varchar
+}
+
+Ref: orders.customer_id - customers.customer_id
+Ref: order_items.order_id > orders.order_id
+Ref: order_payments.order_id > orders.order_id
+Ref: order_reviews.order_id > orders.order_id
+Ref: order_items.product_id > products.product_id
+Ref: order_items.seller_id > sellers.seller_id
+Ref: products.product_category_name > product_category_name_translation.product_category_name
+Ref: customers.customer_zip_code_prefix <> geolocation.geolocation_zip_code_prefix
+Ref: sellers.seller_zip_code_prefix <> geolocation.geolocation_zip_code_prefix
+
+
+Ref: "orders"."order_id" ?<? "orders"."order_status"
