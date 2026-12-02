@@ -14,9 +14,25 @@ UNION ALL SELECT 'product_category_name_translation', COUNT(*) FROM product_cate
 
 -- STEP 3: SAMPLE ROWS PREVIEW
 
-SELECT * FROM orders LIMIT 20;
-SELECT * FROM order_items LIMIT 20;
+-- 1. Customers
 SELECT * FROM customers LIMIT 20;
+-- 2. Geolocation
+SELECT * FROM geolocation LIMIT 20;
+-- 3. Order Items
+SELECT * FROM order_items LIMIT 20;
+-- 4. Order Payments
+SELECT * FROM order_payments LIMIT 20;
+-- 5. Order Reviews
+SELECT * FROM order_reviews LIMIT 20;
+-- 6. Orders
+SELECT * FROM orders LIMIT 20;
+-- 7. Product Category Translation
+SELECT * FROM product_category_name_translation LIMIT 20;
+-- 8. Products
+SELECT * FROM products LIMIT 20;
+-- 9. Sellers
+SELECT * FROM sellers LIMIT 20;
+
 
 
 -- STEP 4: PROVE PRIMARY KEYS (Single Column & Composite Keys)
