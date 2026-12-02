@@ -1,6 +1,6 @@
 Olist Dataset - ERD Notes
 
-1. Table Grain ("One row = ...") & Row Counts
+1. Table ("One row = ...") & Row Counts
 - orders (99,441 rows): one row = one customer order.
 - customers (99,441 rows): one row = one order-level customer record (96,096 unique buyers).
 - order_items (112,650 rows): one row = one product item inside an order.
